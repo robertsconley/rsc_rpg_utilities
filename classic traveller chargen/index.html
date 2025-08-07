@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Classic Traveller Character Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="travellercharacter.css">
+<script src="travellercharacternew.js"></script>
+</head>
+<body>
+
+<h1 id="noprintheader">Classic Traveller Character Generator</h1>
+<h3 id="noprintheader">with Citizens of the Imperium</h3>
+<h3 id="noprintheader">New Interactive Character Generator option!</h3>
+<div id="noprintheader">
+	<a href="interactive.html" style="color: white;">Interactive Character Generator</a><br/><br/>
+</div>
+<div id="noprintheader">
+<b>Career:</b>
+<select id = "generate_method">
+	<option value="random">Random</option>
+	<option value="army">Army</option>
+	<option value="barbarians">Barbarians</option>
+	<option value="belters">Belters</option>
+	<option value="bureaucrats">Bureaucrats</option>
+	<option value="diplomats">Diplomats</option>
+	<option value="doctors">Doctors</option>
+	<option value="flyers">Flyers</option>
+	<option value="hunters">Hunters</option>
+	<option value="marines">Marines</option>
+	<option value="merchants">Merchants</option>
+	<option value="navy">Navy</option>
+	<option value="nobles">Nobles</option>
+	<option value="other">Other</option>
+	<option value="pirates">Pirates</option>
+	<option value="rogues">Rogues</option>
+	<option value="sailors">Sailors</option>
+	<option value="scientists">Scientists</option>
+	<option value="scouts">Scouts</option>
+</select>
+<button type="button" onclick="generateCharacter()">Generate!</button>
+<input type="checkbox" id="verbose"><b> Verbose Report (only with Generate!)</b>
+<br/>
+<br/>
+Attr Example: 687B45 = 6 str, 8 dex, 7 end, 11 int, 4 edu, 5 social
+<br/>
+A = 10, B = 11, C = 12, D = 13, E = 14, F = 15
+</div>
+<hr>
+
+<div id="travchar"></div>
+
+<script>
+function generateCharacter(){
+	var method = document.getElementById("generate_method").value;
+	document.getElementById('travchar').innerHTML = travellerCharacter(method, 'text');
+}
+
+function generateCharacterStep(){
+	var method = document.getElementById("generate_method").value;
+	document.getElementById('travchar').innerHTML = travellerCharacterStep(method, 'text');
+}
+
+function showCharacter() {
+	if (document.getElementById("verbose").checked){
+        t.showHistory = 'verbose';
+	} else {
+        t.showHistory = '';
+	}
+	document.getElementById('travchar').innerHTML = t.toString();
+}
+document.getElementById('travchar').innerHTML = travellerCharacter('random', 'text');
+</script>
+
+</body>
+</html>

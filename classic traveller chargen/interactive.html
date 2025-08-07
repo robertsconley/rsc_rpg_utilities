@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interactive Classic Traveller Character Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="travellercharacter.css">
+<script src="travellercharacternew.js"></script>
+</head>
+<body>
+
+<h1 id="noprintheader">Interactive Classic Traveller Character Generator</h1>
+<h3 id="noprintheader">with Citizens of the Imperium</h3>
+<div id="noprintheader">
+	<a href="index.html" style="color: white;">Random Character Generator</a><br/><br/>
+	Pick a Career and click Start.
+	<br/>
+	Then click Term to begin the character's first term.
+	<br/><br/>
+</div>
+
+<div id="noprintheader">
+<div class ="travgencareer" id="travcareer">
+	<b>Career:</b>
+	<select id = "generate_method">
+		<option value="random">Random</option>
+		<option value="army">Army</option>
+		<option value="barbarians">Barbarians</option>
+		<option value="belters">Belters</option>
+		<option value="bureaucrats">Bureaucrats</option>
+		<option value="diplomats">Diplomats</option>
+		<option value="doctors">Doctors</option>
+		<option value="flyers">Flyers</option>
+		<option value="hunters">Hunters</option>
+		<option value="marines">Marines</option>
+		<option value="merchants">Merchants</option>
+		<option value="navy">Navy</option>
+		<option value="nobles">Nobles</option>
+		<option value="other">Other</option>
+		<option value="pirates">Pirates</option>
+		<option value="rogues">Rogues</option>
+		<option value="sailors">Sailors</option>
+		<option value="scientists">Scientists</option>
+		<option value="scouts">Scouts</option>
+	</select>
+	<button type="button" onclick="generateCharacterStart()">Start</button>
+	<button type="button" onclick="generateCharacterEnlist()">Enlist</button>
+</div>
+<div class ="travgenterm" id="travterm">
+	<button type="button" onclick="generateCharacterStart()">Start</button>
+	<button type="button" onclick="generateCharacterTerm()">Term</button>
+	<button type="button" onclick="generateMusterOut()">MusterOut</button>
+</div>
+<div class ="travgenEndGen" id="travEndGen">
+	<b>Character Generation Finished</b>
+	<button type="button" onclick="generateCharacterStart()">Start</button>
+</div>
+<div class ="travgenskill_basic" id="travskill_basic" display="none">
+	<b>Skill Group:</b>
+	<select id = "skillgroup_basic">
+		<option value="0">Random</option>
+		<option value="1">Personal</option>
+		<option value="2">Service</option>
+		<option value="3">Adv. Service</option>
+	</select>
+	<button type="button" onclick="generateCharacterSkillBasic()">Pick Skill Group</button>
+	<br/>
+	Skill Picks: <span id="skillPicksBasic">0</span><br/>
+</div>
+<div class ="travgenskill_adv" id="travskill_adv">
+	<b>Skill Group w/ Adv. Edu.:</b>
+	<select id = "skillgroup_adv">
+		<option value="0">Random</option>
+		<option value="1">Personal</option>
+		<option value="2">Service</option>
+		<option value="3">Adv. Service</option>
+		<option value="4">Adv. Education</option>
+	</select>
+	<button type="button" onclick="generateCharacterSkillAdv()">Pick Skill Group</button>
+	<br/>
+	Skill Picks: <span id="skillPicksAdv">0</span>
+</div>
+<div class ="travgenMusterOut" id="travMusterOut" display="none">
+	<b>Muster Roll Type:</b>
+	<select id = "groupMusterRoll">
+		<option value="0">Cash</option>
+		<option value="1">Benefit</option>
+	</select>
+	<button type="button" onclick="generateMusterRolls()">Make Muster Roll</button>
+	<br/>
+	Muster Rolls: <span id="musterRolls">0</span><br/>
+</div>
+
+<div class ="travgenMusterOutNoCash" id="travMusterOutNoCash" display="none">
+	<b>Muster Roll Type: Benefits Only</b>
+	<button type="button" onclick="generateMusterRollsNoCash()">Make Muster Roll</button>
+	<br/>
+	Muster Rolls: <span id="musterRollsNoCash">0</span><br/>
+</div>
+
+<br/>
+<input type="checkbox" checked id="verbose"><b> Verbose Report</b>
+<br/>
+<br/>
+Attr Example: 687B45 = 6 str, 8 dex, 7 end, 11 int, 4 edu, 5 social
+<br/>
+A = 10, B = 11, C = 12, D = 13, E = 14, F = 15
+</div>
+<hr>
+
+<div id="travchar"></div>
+
+<script>
+function generateCharacterStart(){
+	var method = document.getElementById("generate_method").value;
+	document.getElementById('travchar').innerHTML = travellerCharacterStart(method, 'text');
+}
+
+function generateCharacterEnlist(){
+	var method = document.getElementById("generate_method").value;
+	document.getElementById('travchar').innerHTML = travellerCharacterEnlist(method, 'text');
+}
+
+
+function generateCharacterTerm(){
+	var method = document.getElementById("generate_method").value;
+	document.getElementById('travchar').innerHTML = travellerCharacterTerm(method, 'text');
+}
+
+function generateCharacterSkillBasic(){
+	var skill_group = 0;
+	var skill_group = document.getElementById("skillgroup_basic").value;
+	travellerCharacterSkillBasic(skill_group);
+	document.getElementById('travchar').innerHTML = travellerCharacterDisplay();
+}
+
+function generateCharacterSkillAdv(){
+	var skill_group = document.getElementById("skillgroup_adv").value;
+	travellerCharacterSkillAdv(skill_group);
+	document.getElementById('travchar').innerHTML = travellerCharacterDisplay();
+}
+
+function generateMusterOut(){
+	travellerMusterOut();
+	document.getElementById('travchar').innerHTML = travellerCharacterDisplay();
+}
+
+function generateMusterRolls(){
+	var method = document.getElementById("groupMusterRoll").value;
+	travellerMusterRolls(method);
+	document.getElementById('travchar').innerHTML =  travellerCharacterDisplay();
+}
+
+function generateMusterRollsNoCash(){
+	travellerMusterRolls("1");
+	document.getElementById('travchar').innerHTML =  travellerCharacterDisplay();
+}
+
+function showCharacter() {
+	if (document.getElementById("verbose").checked){
+        t.showHistory = 'verbose';
+	} else {
+        t.showHistory = '';
+	}
+	document.getElementById('travchar').innerHTML = t.toString();
+}
+document.getElementById('travchar').innerHTML = travellerCharacterStart('random', 'text');
+</script>
+
+</body>
+</html>
